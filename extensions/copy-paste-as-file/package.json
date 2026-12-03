@@ -94,7 +94,21 @@
       "name": "push-to-clipboard-as-file",
       "title": "Push To Clipboard As File",
       "description": "Like \"Paste As File\", but without the paste.",
-      "mode": "no-view"
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "text",
+          "placeholder": "name",
+          "required": false
+        },
+        {
+          "name": "extension",
+          "type": "text",
+          "placeholder": "ext",
+          "required": false
+        }
+      ]
     }
   ],
   "tools": [],
