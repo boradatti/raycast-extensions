@@ -28,7 +28,7 @@
       "type": "checkbox",
       "title": "Random Suffix",
       "label": "Append a random string to the file name",
-      "description": "Add a dot-separated random string before the extension, as in paste.a7f3.txt.",
+      "description": "Add a dot-separated random string before the extension, as in paste.a7f3c9b2.txt. Turning this off overwrites any file with the same name and extension in the output folder.",
       "default": true,
       "required": false
     },
@@ -54,7 +54,21 @@
       "name": "copy-as-file",
       "title": "Copy As File",
       "description": "Copies the current selection as a file.",
-      "mode": "no-view"
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "text",
+          "placeholder": "name",
+          "required": false
+        },
+        {
+          "name": "extension",
+          "type": "text",
+          "placeholder": "ext",
+          "required": false
+        }
+      ]
     },
     {
       "name": "paste-as-file",
