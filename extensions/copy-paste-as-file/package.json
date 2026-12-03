@@ -74,7 +74,21 @@
       "name": "paste-as-file",
       "title": "Paste As File",
       "description": "Pastes the latest textual clipboard item as a file.",
-      "mode": "no-view"
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "text",
+          "placeholder": "name",
+          "required": false
+        },
+        {
+          "name": "extension",
+          "type": "text",
+          "placeholder": "ext",
+          "required": false
+        }
+      ]
     },
     {
       "name": "push-to-clipboard-as-file",
