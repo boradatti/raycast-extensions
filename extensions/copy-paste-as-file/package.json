@@ -1,0 +1,90 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "copy---paste-as-file",
+  "title": "Copy & Paste As File",
+  "description": "Copy & paste text in your clipboard as a file in a specified format.",
+  "icon": "extension-icon.png",
+  "author": "boradatti",
+  "platforms": [
+    "Windows",
+    "macOS"
+  ],
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "preferences": [
+    {
+      "name": "defaultFileName",
+      "type": "textfield",
+      "title": "Default File Name",
+      "description": "Base name for generated files, without the extension.",
+      "required": false
+    },
+    {
+      "name": "appendRandomSuffix",
+      "type": "checkbox",
+      "title": "Random Suffix",
+      "label": "Append a random string to the file name",
+      "description": "Add a dot-separated random string before the extension, as in notes.a7f3.txt.",
+      "default": false,
+      "required": false
+    },
+    {
+      "name": "fileExtension",
+      "type": "textfield",
+      "title": "File Extension",
+      "description": "File extension without the leading dot.",
+      "default": "txt",
+      "required": true
+    },
+    {
+      "name": "outputDirectory",
+      "type": "directory",
+      "title": "Output Folder",
+      "description": "Leave empty to use the copy-paste-as-file folder inside the system temporary directory.",
+      "required": false
+    }
+  ],
+  "commands": [
+    {
+      "name": "copy-as-file",
+      "title": "Copy As File",
+      "description": "Copies the current selection as a file.",
+      "mode": "no-view"
+    },
+    {
+      "name": "paste-as-file",
+      "title": "Paste As File",
+      "description": "Pastes the latest textual clipboard item as a file.",
+      "mode": "no-view"
+    },
+    {
+      "name": "push-to-clipboard-as-file",
+      "title": "Push To Clipboard As File",
+      "description": "Like \"Paste As File\", but without the paste.",
+      "mode": "no-view"
+    }
+  ],
+  "tools": [],
+  "dependencies": {
+    "@raycast/api": "^2.15.0",
+    "@raycast/utils": "^2.2.7"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "eslint": "^10.13.0",
+    "prettier": "^3.9.10",
+    "typescript": "^6.0.3"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
