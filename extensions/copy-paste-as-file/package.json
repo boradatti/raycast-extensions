@@ -19,6 +19,8 @@
       "type": "textfield",
       "title": "Default File Name",
       "description": "Base name for generated files, without the extension.",
+      "default": "paste",
+      "placeholder": "paste",
       "required": false
     },
     {
@@ -26,8 +28,8 @@
       "type": "checkbox",
       "title": "Random Suffix",
       "label": "Append a random string to the file name",
-      "description": "Add a dot-separated random string before the extension, as in notes.a7f3.txt.",
-      "default": false,
+      "description": "Add a dot-separated random string before the extension, as in paste.a7f3.txt.",
+      "default": true,
       "required": false
     },
     {
@@ -36,7 +38,8 @@
       "title": "File Extension",
       "description": "File extension without the leading dot.",
       "default": "txt",
-      "required": true
+      "placeholder": "txt",
+      "required": false
     },
     {
       "name": "outputDirectory",
