@@ -24,12 +24,25 @@
       "required": false
     },
     {
-      "name": "appendRandomSuffix",
-      "type": "checkbox",
+      "name": "randomSuffixMode",
+      "type": "dropdown",
       "title": "Random Suffix",
-      "label": "Append a random string to the file name",
-      "description": "Add a dot-separated random string before the extension, as in paste.a7f3c9b2.txt. Turning this off overwrites any file with the same name and extension in the output folder.",
-      "default": true,
+      "description": "Choose when to append a random suffix. Default Name Only matches the configured base name with any extension. Without a suffix, saving replaces a file of the same name and extension.",
+      "data": [
+        {
+          "title": "Always",
+          "value": "always"
+        },
+        {
+          "title": "Default Name Only",
+          "value": "default-name"
+        },
+        {
+          "title": "Never",
+          "value": "never"
+        }
+      ],
+      "default": "default-name",
       "required": false
     },
     {

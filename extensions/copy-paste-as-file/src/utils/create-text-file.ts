@@ -6,7 +6,8 @@ import { getOutputDirectory } from "./output-directory";
 
 export async function createTextFile(text: string, overrides: { name?: string; extension?: string } = {}) {
   const preferences = getPreferenceValues<Preferences>();
-  const name = overrides.name?.trim() || preferences.defaultFileName.trim();
+  const defaultName = preferences.defaultFileName.trim();
+  const name = overrides.name?.trim() || defaultName;
   const extension = (overrides.extension?.trim() || preferences.fileExtension.trim()).replace(/^\./, "");
   if ([name, extension].some((part) => !part || /^[.]+$|[\\/<>:"|?*\0]/.test(part))) {
     throw new Error("Enter a valid file name and extension without path separators.");
@@ -15,7 +16,8 @@ export async function createTextFile(text: string, overrides: { name?: string; e
   const directory = getOutputDirectory(preferences);
   await mkdir(directory, { recursive: true, mode: 0o700 });
 
-  if (preferences.appendRandomSuffix) {
+  const suffixMode = preferences.randomSuffixMode;
+  if (suffixMode === "always" || (suffixMode === "default-name" && name === defaultName)) {
     for (;;) {
       const suffix = randomBytes(4).toString("hex");
       const file = join(directory, `${name}.${suffix}.${extension}`);
