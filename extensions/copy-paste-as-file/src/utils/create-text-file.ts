@@ -1,8 +1,8 @@
 import { getPreferenceValues } from "@raycast/api";
 import { randomBytes } from "node:crypto";
 import { mkdir, mkdtemp, rename, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { getOutputDirectory } from "./output-directory";
 
 export async function createTextFile(text: string, overrides: { name?: string; extension?: string } = {}) {
   const preferences = getPreferenceValues<Preferences>();
@@ -12,7 +12,7 @@ export async function createTextFile(text: string, overrides: { name?: string; e
     throw new Error("Enter a valid file name and extension without path separators.");
   }
 
-  const directory = preferences.outputDirectory || join(tmpdir(), "copy-paste-as-file");
+  const directory = getOutputDirectory(preferences);
   await mkdir(directory, { recursive: true, mode: 0o700 });
 
   if (preferences.appendRandomSuffix) {

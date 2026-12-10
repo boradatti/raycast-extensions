@@ -91,6 +91,12 @@
       ]
     },
     {
+      "name": "paste-latest",
+      "title": "Paste Latest",
+      "description": "Pastes the most recently modified file in the output folder.",
+      "mode": "no-view"
+    },
+    {
       "name": "push-to-clipboard-as-file",
       "title": "Push To Clipboard As File",
       "description": "Like \"Paste As File\", but without the paste.",
