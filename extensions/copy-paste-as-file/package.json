@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
-  "name": "copy---paste-as-file",
+  "name": "copy-paste-as-file",
   "title": "Copy & Paste As File",
   "description": "Copy & paste text in your clipboard as a file in a specified format.",
   "icon": "extension-icon.png",
