@@ -42,7 +42,7 @@
           "value": "never"
         }
       ],
-      "default": "default-name",
+      "default": "always",
       "required": false
     },
     {
