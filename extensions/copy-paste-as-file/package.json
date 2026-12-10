@@ -104,6 +104,12 @@
       ]
     },
     {
+      "name": "search-output-folder",
+      "title": "Search Output Folder",
+      "description": "Opens Raycast Search Files with the output folder path prefilled.",
+      "mode": "no-view"
+    },
+    {
       "name": "paste-latest",
       "title": "Paste Latest",
       "description": "Pastes the most recently modified file in the output folder.",
