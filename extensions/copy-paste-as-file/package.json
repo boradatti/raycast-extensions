@@ -27,14 +27,14 @@
       "name": "randomSuffixMode",
       "type": "dropdown",
       "title": "Random Suffix",
-      "description": "Choose when to append a random suffix. Default Name Only matches the configured base name with any extension. Without a suffix, saving replaces a file of the same name and extension.",
+      "description": "Choose when to append a random suffix. Without a suffix, saving replaces a file of the same name and extension.",
       "data": [
         {
           "title": "Always",
           "value": "always"
         },
         {
-          "title": "Default Name Only",
+          "title": "When Name Is Omitted",
           "value": "default-name"
         },
         {
